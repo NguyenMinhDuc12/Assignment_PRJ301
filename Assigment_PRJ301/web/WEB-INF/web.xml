@@ -4,8 +4,16 @@
         <servlet-name>LecturerViewExamController</servlet-name>
         <servlet-class>controller.exam.LecturerViewExamController</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>ExamTakeController</servlet-name>
+        <servlet-class>controller.exam.ExamTakeController</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>LecturerViewExamController</servlet-name>
         <url-pattern>/exam/lecturer</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ExamTakeController</servlet-name>
+        <url-pattern>/exam/take</url-pattern>
     </servlet-mapping>
 </web-app>
