@@ -11,7 +11,7 @@ import java.util.ArrayList;
  * @author laptop lenovo
  */
 public class Student {
-     private int id;
+    private int id;
     private String name;
     private ArrayList<Course> courses = new ArrayList<>();
     private ArrayList<Grade> grades = new ArrayList<>();

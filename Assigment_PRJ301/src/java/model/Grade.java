@@ -9,7 +9,7 @@ package model;
  * @author laptop lenovo
  */
 public class Grade {
-       private Exam exam;
+    private Exam exam;
     private Student student;
     private float score;
 
