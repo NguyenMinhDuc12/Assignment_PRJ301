@@ -5,6 +5,7 @@
 
 package controller.exam;
 
+import controller.auth.BaseRequiredLecturerAuthenticationController;
 import dal.AssessmentDBContext;
 import dal.CourseDBContext;
 import java.io.IOException;
@@ -16,12 +17,14 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.util.ArrayList;
 import model.Course;
 import model.Exam;
+import model.Lecturer;
+import model.User;
 
 /**
  *
  * @author laptop lenovo
  */
-public class LecturerViewExamController extends HttpServlet {
+public class LecturerViewExamController extends BaseRequiredLecturerAuthenticationController {
    
     /** 
      * Processes requests for both HTTP <code>GET</code> and <code>POST</code> methods.
@@ -41,10 +44,10 @@ public class LecturerViewExamController extends HttpServlet {
      * @throws IOException if an I/O error occurs
      */
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+    protected void doGet(HttpServletRequest request, HttpServletResponse response, User user, Lecturer lecturer)
     throws ServletException, IOException {
         CourseDBContext db = new CourseDBContext();
-        int lid = Integer.parseInt(request.getParameter("lid"));
+        int lid = lecturer.getId();
         ArrayList<Course> courses = db.filterByLecturerID(lid);
         request.setAttribute("courses", courses);
         request.getRequestDispatcher("../view/exam/lecturer.jsp").forward(request, response);
@@ -59,7 +62,7 @@ public class LecturerViewExamController extends HttpServlet {
      * @throws IOException if an I/O error occurs
      */
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+    protected void doPost(HttpServletRequest request, HttpServletResponse response, User user, Lecturer lecturer)
     throws ServletException, IOException {
         int cid = Integer.parseInt(request.getParameter("cid"));
         AssessmentDBContext db = new AssessmentDBContext();

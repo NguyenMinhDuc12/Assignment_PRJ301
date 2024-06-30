@@ -5,6 +5,7 @@
 
 package controller.exam;
 
+import controller.auth.BaseRequiredLecturerAuthenticationController;
 import dal.ExamDBContext;
 import dal.GradeDBContext;
 import dal.StudentDBContext;
@@ -18,13 +19,15 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import model.Exam;
 import model.Grade;
+import model.Lecturer;
 import model.Student;
+import model.User;
 
 /**
  *
  * @author laptop lenovo
  */
-public class ExamTakeController extends HttpServlet {
+public class ExamTakeController extends BaseRequiredLecturerAuthenticationController {
    
     /** 
      * Processes requests for both HTTP <code>GET</code> and <code>POST</code> methods.
@@ -44,7 +47,7 @@ public class ExamTakeController extends HttpServlet {
      * @throws IOException if an I/O error occurs
      */
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+    protected void doGet(HttpServletRequest request, HttpServletResponse response, User user, Lecturer lecturer)
     throws ServletException, IOException {
          StudentDBContext stuDB = new StudentDBContext();
         ExamDBContext examDB = new ExamDBContext();
@@ -78,7 +81,7 @@ public class ExamTakeController extends HttpServlet {
      * @throws IOException if an I/O error occurs
      */
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+    protected void doPost(HttpServletRequest request, HttpServletResponse response, User user, Lecturer lecturer)
     throws ServletException, IOException {
         int cid = Integer.parseInt(request.getParameter("cid"));
         String[] raw_gradeids = request.getParameterValues("gradeid");
