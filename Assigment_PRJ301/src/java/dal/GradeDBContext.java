@@ -14,6 +14,7 @@ import model.Assessment;
 import model.Exam;
 import model.Grade;
 import model.Student;
+import model.Subject;
 
 /**
  *
@@ -114,8 +115,62 @@ public class GradeDBContext extends DBContext<Grade> {
                 Logger.getLogger(GradeDBContext.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
-    }
+    }   
+    
+      public ArrayList<Grade> getGradesByStudentId(int studentId) {
+        ArrayList<Grade> grades = new ArrayList<>();
+        PreparedStatement stm = null;
+        try {
+            String sql = "SELECT g.eid, g.sid, g.score, e.[from], e.duration, a.aid, a.aname, a.weight, s.subid, s.subname "
+                       + "FROM grades g "
+                       + "INNER JOIN exams e ON g.eid = e.eid "
+                       + "INNER JOIN assesments a ON e.aid = a.aid "
+                       + "INNER JOIN subjects s ON a.subid = s.subid "
+                       + "WHERE g.sid = ?";
+            stm = connection.prepareStatement(sql);
+            stm.setInt(1, studentId);
+            ResultSet rs = stm.executeQuery();
+            while (rs.next()) {
+                Grade grade = new Grade();
+                
+                Exam exam = new Exam();
+                exam.setId(rs.getInt("eid"));
+                exam.setDate(rs.getTimestamp("from"));
+                exam.setDuration(rs.getInt("duration"));
 
+                Assessment assessment = new Assessment();
+                assessment.setId(rs.getInt("aid"));
+                assessment.setName(rs.getString("aname"));
+                assessment.setWeight(rs.getFloat("weight"));
+
+                Subject subject = new Subject();
+                subject.setId(rs.getInt("subid"));
+                subject.setName(rs.getString("subname"));
+
+                assessment.setSubject(subject);
+                exam.setAssessment(assessment);
+                
+                Student student = new Student();
+                student.setId(rs.getInt("sid"));
+                
+                grade.setExam(exam);
+                grade.setStudent(student);
+                grade.setScore(rs.getFloat("score"));
+                
+                grades.add(grade);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(GradeDBContext.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            try {
+                if (stm != null) stm.close();
+                if (connection != null) connection.close();
+            } catch (SQLException ex) {
+                Logger.getLogger(GradeDBContext.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+        return grades;
+    }
     @Override
     public ArrayList<Grade> all() {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
