@@ -1,0 +1,39 @@
+<%-- 
+    Document   : grades
+    Created on : Jul 5, 2024, 2:44:53 AM
+    Author     : laptop lenovo
+--%>
+
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>Student Grades</title>
+    </head>
+    <body>
+        <h1>Grades</h1>
+        <table border="1">
+            <tr>
+                <th>Exam ID</th>
+                <th>Exam Date</th>
+                <th>Duration</th>
+                <th>Assessment</th>
+                <th>Subject</th>
+                <th>Score</th>
+            </tr>
+            <c:forEach items="${grades}" var="grade">
+                <tr>
+                    <td>${grade.exam.id}</td>
+                    <td>${grade.exam.date}</td>
+                    <td>${grade.exam.duration} minutes</td>
+                    <td>${grade.exam.assessment.name}</td>
+                    <td>${grade.exam.assessment.subject.name}</td>
+                    <td>${grade.score}</td>
+                </tr>
+            </c:forEach>
+        </table>
+    </body>
+</html>
+
