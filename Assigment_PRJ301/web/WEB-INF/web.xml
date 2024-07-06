@@ -16,6 +16,10 @@
         <servlet-name>StudentGradeViewController</servlet-name>
         <servlet-class>controller.student.StudentGradeViewController</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>StudentCourseController</servlet-name>
+        <servlet-class>controller.student.StudentCourseController</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>LecturerViewExamController</servlet-name>
         <url-pattern>/exam/lecturer</url-pattern>
@@ -31,5 +35,9 @@
     <servlet-mapping>
         <servlet-name>StudentGradeViewController</servlet-name>
         <url-pattern>/student/grades</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>StudentCourseController</servlet-name>
+        <url-pattern>/student/courses</url-pattern>
     </servlet-mapping>
 </web-app>

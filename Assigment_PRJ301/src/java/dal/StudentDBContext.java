@@ -9,6 +9,10 @@ import model.Student;
 import java.sql.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import model.Course;
+import model.Lecturer;
+import model.Semester;
+import model.Subject;
 
 /**
  *
@@ -21,8 +25,8 @@ public class StudentDBContext extends DBContext<Student>{
         try {
 
             String sql = "SELECT s.sid,s.sname FROM students s INNER JOIN students_courses sc ON sc.sid = s.sid\n"
-                    + "				INNER JOIN courses c ON c.cid = sc.cid\n"
-                    + "				WHERE c.cid = ?";
+                    + " INNER JOIN courses c ON c.cid = sc.cid\n"
+                    + " WHERE c.cid = ?";
 
             stm = connection.prepareStatement(sql);
             stm.setInt(1, cid);
@@ -43,13 +47,42 @@ public class StudentDBContext extends DBContext<Student>{
         finally
         {
             try {
-                stm.close();
-                connection.close();
+                if (stm != null) stm.close();
+                if (connection != null) connection.close();
             } catch (SQLException ex) {
                 Logger.getLogger(StudentDBContext.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
         return students;
+    }
+
+    public ArrayList<Course> getStudentCourses(int studentId) {
+        ArrayList<Course> courses = new ArrayList<>();
+        PreparedStatement stm = null;
+        try {
+            String sql = "SELECT c.cid, c.cname FROM courses c "
+                       + "INNER JOIN students_courses sc ON c.cid = sc.cid "
+                       + "WHERE sc.sid = ?";
+            stm = connection.prepareStatement(sql);
+            stm.setInt(1, studentId);
+            ResultSet rs = stm.executeQuery();
+            while (rs.next()) {
+                Course course = new Course();
+                course.setId(rs.getInt("cid"));
+                course.setName(rs.getString("cname"));
+                courses.add(course);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(StudentDBContext.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            try {
+                if (stm != null) stm.close();
+                if (connection != null) connection.close();
+            } catch (SQLException ex) {
+                Logger.getLogger(StudentDBContext.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+        return courses;
     }
 
     @Override
@@ -76,5 +109,4 @@ public class StudentDBContext extends DBContext<Student>{
     public void delete(Student model) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
-    
 }

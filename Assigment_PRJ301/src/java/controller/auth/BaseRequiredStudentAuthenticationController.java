@@ -11,13 +11,13 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import model.User;
 
-
 /**
  *
  * @author laptop lenovo
  */
-public abstract class BaseRequiredStudentAuthenticationController extends HttpServlet{
-     @Override
+public abstract class BaseRequiredStudentAuthenticationController extends HttpServlet {
+
+    @Override
     protected void service(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         User user = (User) request.getSession().getAttribute("user");
         if (user == null || user.getStudent() == null) {
@@ -28,8 +28,5 @@ public abstract class BaseRequiredStudentAuthenticationController extends HttpSe
     }
 
     protected abstract void doGet(HttpServletRequest request, HttpServletResponse response, User user) throws ServletException, IOException;
-    
-    protected abstract void doPost(HttpServletRequest request, HttpServletResponse response, User user) throws ServletException, IOException;
-}
-    
 
+}

@@ -27,16 +27,11 @@ public class StudentCourseController extends BaseRequiredStudentAuthenticationCo
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response, User user)
             throws ServletException, IOException {
-        int sid = user.getStudent().getId();
         StudentDBContext db = new StudentDBContext();
-        ArrayList<Course> courses = db.getStudentCourses(sid);
+        Student student = user.getStudent();
+        ArrayList<Course> courses = db.getStudentCourses(student.getId());
         request.setAttribute("courses", courses);
         request.getRequestDispatcher("../view/student/courses.jsp").forward(request, response);
     }
 
-    @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response, User user)
-            throws ServletException, IOException {
-        doGet(request, response, user);
-    }
 }

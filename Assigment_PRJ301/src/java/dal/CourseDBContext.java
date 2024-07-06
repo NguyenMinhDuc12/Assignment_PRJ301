@@ -17,9 +17,9 @@ import model.Subject;
  *
  * @author laptop lenovo
  */
-public class CourseDBContext extends DBContext<Course>{
-    
-     public ArrayList<Course> filterByLecturerID(int lid) {
+public class CourseDBContext extends DBContext<Course> {
+
+    public ArrayList<Course> filterByLecturerID(int lid) {
         ArrayList<Course> courses = new ArrayList<>();
         PreparedStatement stm = null;
         try {
@@ -44,7 +44,7 @@ public class CourseDBContext extends DBContext<Course>{
                 sub.setId(rs.getInt("subid"));
                 sub.setName(rs.getString("subname"));
                 c.setSubject(sub);
-                
+
                 Semester sem = new Semester();
                 sem.setId(rs.getInt("semid"));
                 c.setSemester(sem);
@@ -64,9 +64,45 @@ public class CourseDBContext extends DBContext<Course>{
         }
 
         return courses;
-     }
+    }
 
-    
+    public ArrayList<Course> getStudentCourses(int studentId) {
+        ArrayList<Course> courses = new ArrayList<>();
+        PreparedStatement stm = null;
+        try {
+            String sql = "SELECT c.cid, c.cname, s.subid, s.subname "
+                       + "FROM courses c "
+                       + "INNER JOIN subjects s ON c.subid = s.subid "
+                       + "INNER JOIN students_courses sc ON c.cid = sc.cid "
+                       + "WHERE sc.sid = ?";
+            stm = connection.prepareStatement(sql);
+            stm.setInt(1, studentId);
+            ResultSet rs = stm.executeQuery();
+            while (rs.next()) {
+                Course course = new Course();
+                course.setId(rs.getInt("cid"));
+                course.setName(rs.getString("cname"));
+                
+                Subject subject = new Subject();
+                subject.setId(rs.getInt("subid"));
+                subject.setName(rs.getString("subname"));
+                
+                course.setSubject(subject);
+                
+                courses.add(course);
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+        } finally {
+            try {
+                if (stm != null) stm.close();
+                if (connection != null) connection.close();
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+        }
+        return courses;
+    }
 
     @Override
     public ArrayList<Course> all() {
@@ -93,5 +129,3 @@ public class CourseDBContext extends DBContext<Course>{
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 }
-    
-

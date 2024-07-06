@@ -21,7 +21,8 @@ import model.Subject;
  * @author laptop lenovo
  */
 public class GradeDBContext extends DBContext<Grade> {
-     public ArrayList<Grade> getGradesByEids(int[] eids) {
+
+    public ArrayList<Grade> getGradesByEids(int[] eids) {
         ArrayList<Grade> grades = new ArrayList<>();
         String sql = """
                      SELECT eid,sid,score FROM grades WHERE (1 > 2)
@@ -55,8 +56,12 @@ public class GradeDBContext extends DBContext<Grade> {
             Logger.getLogger(GradeDBContext.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
-                stm.close();
-                connection.close();
+                if (stm != null) {
+                    stm.close();
+                }
+                if (connection != null) {
+                    connection.close();
+                }
             } catch (SQLException ex) {
                 Logger.getLogger(GradeDBContext.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -65,34 +70,28 @@ public class GradeDBContext extends DBContext<Grade> {
     }
 
     public void saveGradesByCourse(int cid, ArrayList<Grade> grades) {
-        PreparedStatement stm_delete = null;
-        ArrayList<PreparedStatement> stm_insests = new ArrayList<>();
+        ArrayList<PreparedStatement> stm_inserts = new ArrayList<>();
         try {
             connection.setAutoCommit(false);
-            
-            String sql_remove_records = "DELETE FROM grades WHERE [sid] IN (SELECT [sid] FROM students_courses WHERE cid=?)";
-            String sql_insert_grades = "INSERT INTO [grades]\n"
-                    + "           ([eid]\n"
-                    + "           ,[sid]\n"
-                    + "           ,[score])\n"
-                    + "     VALUES\n"
-                    + "           (?\n"
-                    + "           ,?\n"
-                    + "           ,?)";
-            
-            stm_delete = connection.prepareStatement(sql_remove_records);
-            stm_delete.setInt(1, cid);
-            stm_delete.executeUpdate();
-            
+
+            String sql_insert_grades = "MERGE INTO grades AS target\n"
+                    + "USING (SELECT ? AS eid, ? AS sid, ? AS score) AS source\n"
+                    + "ON target.eid = source.eid AND target.sid = source.sid\n"
+                    + "WHEN MATCHED THEN \n"
+                    + "    UPDATE SET target.score = source.score\n"
+                    + "WHEN NOT MATCHED THEN \n"
+                    + "    INSERT (eid, sid, score) \n"
+                    + "    VALUES (source.eid, source.sid, source.score);";
+
             for (Grade grade : grades) {
                 PreparedStatement stm_insert = connection.prepareStatement(sql_insert_grades);
                 stm_insert.setInt(1, grade.getExam().getId());
                 stm_insert.setInt(2, grade.getStudent().getId());
                 stm_insert.setFloat(3, grade.getScore());
                 stm_insert.executeUpdate();
-                stm_insests.add(stm_insert);
+                stm_inserts.add(stm_insert);
             }
-            
+
             connection.commit();
         } catch (SQLException ex) {
             Logger.getLogger(GradeDBContext.class.getName()).log(Level.SEVERE, null, ex);
@@ -101,38 +100,40 @@ public class GradeDBContext extends DBContext<Grade> {
             } catch (SQLException ex1) {
                 Logger.getLogger(GradeDBContext.class.getName()).log(Level.SEVERE, null, ex1);
             }
-        }
-        finally
-        {
+        } finally {
             try {
                 connection.setAutoCommit(true);
-                stm_delete.close();
-                for (PreparedStatement stm_insest : stm_insests) {
-                    stm_insest.close();
+                for (PreparedStatement stm_insert : stm_inserts) {
+                    stm_insert.close();
                 }
-                connection.close();
+                if (connection != null) {
+                    connection.close();
+                }
             } catch (SQLException ex) {
                 Logger.getLogger(GradeDBContext.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
-    }   
-    
-      public ArrayList<Grade> getGradesByStudentId(int studentId) {
+    }
+
+    public ArrayList<Grade> getGradesByStudentIdAndCourse(int studentId, int courseId) {
         ArrayList<Grade> grades = new ArrayList<>();
-        PreparedStatement stm = null;
+        String sql = "SELECT g.eid, g.sid, g.score, e.[from], e.duration, a.aid, a.aname, a.weight, s.subid, s.subname "
+                + "FROM grades g "
+                + "INNER JOIN exams e ON g.eid = e.eid "
+                + "INNER JOIN assesments a ON e.aid = a.aid "
+                + "INNER JOIN subjects s ON a.subid = s.subid "
+                + "INNER JOIN courses c ON s.subid = c.subid "
+                + "WHERE g.sid = ? AND c.cid = ?";
         try {
-            String sql = "SELECT g.eid, g.sid, g.score, e.[from], e.duration, a.aid, a.aname, a.weight, s.subid, s.subname "
-                       + "FROM grades g "
-                       + "INNER JOIN exams e ON g.eid = e.eid "
-                       + "INNER JOIN assesments a ON e.aid = a.aid "
-                       + "INNER JOIN subjects s ON a.subid = s.subid "
-                       + "WHERE g.sid = ?";
-            stm = connection.prepareStatement(sql);
+            PreparedStatement stm = connection.prepareStatement(sql);
             stm.setInt(1, studentId);
+            stm.setInt(2, courseId);
+
             ResultSet rs = stm.executeQuery();
             while (rs.next()) {
                 Grade grade = new Grade();
-                
+                grade.setScore(rs.getFloat("score"));
+
                 Exam exam = new Exam();
                 exam.setId(rs.getInt("eid"));
                 exam.setDate(rs.getTimestamp("from"));
@@ -149,28 +150,21 @@ public class GradeDBContext extends DBContext<Grade> {
 
                 assessment.setSubject(subject);
                 exam.setAssessment(assessment);
-                
-                Student student = new Student();
-                student.setId(rs.getInt("sid"));
-                
+
                 grade.setExam(exam);
+
+                Student student = new Student();
+                student.setId(studentId);
                 grade.setStudent(student);
-                grade.setScore(rs.getFloat("score"));
-                
+
                 grades.add(grade);
             }
         } catch (SQLException ex) {
             Logger.getLogger(GradeDBContext.class.getName()).log(Level.SEVERE, null, ex);
-        } finally {
-            try {
-                if (stm != null) stm.close();
-                if (connection != null) connection.close();
-            } catch (SQLException ex) {
-                Logger.getLogger(GradeDBContext.class.getName()).log(Level.SEVERE, null, ex);
-            }
         }
         return grades;
     }
+
     @Override
     public ArrayList<Grade> all() {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
@@ -195,5 +189,5 @@ public class GradeDBContext extends DBContext<Grade> {
     public void delete(Grade model) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
-    
+
 }

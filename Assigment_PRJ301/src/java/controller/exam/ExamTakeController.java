@@ -2,7 +2,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
  */
-
 package controller.exam;
 
 import controller.auth.BaseRequiredLecturerAuthenticationController;
@@ -28,19 +27,20 @@ import model.User;
  * @author laptop lenovo
  */
 public class ExamTakeController extends BaseRequiredLecturerAuthenticationController {
-   
-    /** 
-     * Processes requests for both HTTP <code>GET</code> and <code>POST</code> methods.
+
+    /**
+     * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
+     * methods.
+     *
      * @param request servlet request
      * @param response servlet response
      * @throws ServletException if a servlet-specific error occurs
      * @throws IOException if an I/O error occurs
      */
-   
-
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
-    /** 
+    /**
      * Handles the HTTP <code>GET</code> method.
+     *
      * @param request servlet request
      * @param response servlet response
      * @throws ServletException if a servlet-specific error occurs
@@ -48,8 +48,8 @@ public class ExamTakeController extends BaseRequiredLecturerAuthenticationContro
      */
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response, User user, Lecturer lecturer)
-    throws ServletException, IOException {
-         StudentDBContext stuDB = new StudentDBContext();
+            throws ServletException, IOException {
+        StudentDBContext stuDB = new StudentDBContext();
         ExamDBContext examDB = new ExamDBContext();
         GradeDBContext gradeDB = new GradeDBContext();
         String[] raw_eids = request.getParameterValues("eid");
@@ -71,10 +71,11 @@ public class ExamTakeController extends BaseRequiredLecturerAuthenticationContro
 
             request.getRequestDispatcher("../view/exam/take.jsp").forward(request, response);
         }
-    } 
+    }
 
-    /** 
+    /**
      * Handles the HTTP <code>POST</code> method.
+     *
      * @param request servlet request
      * @param response servlet response
      * @throws ServletException if a servlet-specific error occurs
@@ -82,7 +83,7 @@ public class ExamTakeController extends BaseRequiredLecturerAuthenticationContro
      */
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response, User user, Lecturer lecturer)
-    throws ServletException, IOException {
+            throws ServletException, IOException {
         int cid = Integer.parseInt(request.getParameter("cid"));
         String[] raw_gradeids = request.getParameterValues("gradeid");
         HashSet<String> eids = new HashSet<>();
@@ -115,8 +116,9 @@ public class ExamTakeController extends BaseRequiredLecturerAuthenticationContro
         response.sendRedirect("take?cid=" + cid + url_eid);
     }
 
-    /** 
+    /**
      * Returns a short description of the servlet.
+     *
      * @return a String containing servlet description
      */
     @Override
