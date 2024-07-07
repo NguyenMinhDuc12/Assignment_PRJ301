@@ -11,28 +11,32 @@
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Student Grades</title>
+        <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/student_style.css">
     </head>
     <body>
-        <h1>Grades</h1>
-        <table border="1">
-            <tr>
-                <th>Exam ID</th>
-                <th>Exam Date</th>
-                <th>Duration</th>
-                <th>Assessment</th>
-                <th>Subject</th>
-                <th>Score</th>
-            </tr>
-            <c:forEach items="${grades}" var="grade">
+        <div class="container">
+            <h1>Grades</h1>
+            <table>
                 <tr>
-                    <td>${grade.exam.id}</td>
-                    <td>${grade.exam.date}</td>
-                    <td>${grade.exam.duration} minutes</td>
-                    <td>${grade.exam.assessment.name}</td>
-                    <td>${grade.exam.assessment.subject.name}</td>
-                    <td>${grade.score}</td>
+                    <th>Exam ID</th>
+                    <th>Exam Date</th>
+                    <th>Duration</th>
+                    <th>Assessment</th>
+                    <th>Subject</th>
+                    <th>Score</th>
                 </tr>
-            </c:forEach>
-        </table>
+                <c:forEach items="${grades}" var="grade">
+                    <tr>
+                        <td>${grade.exam.id}</td>
+                        <td>${grade.exam.date}</td>
+                        <td>${grade.exam.duration} minutes</td>
+                        <td>${grade.exam.assessment.name}</td>
+                        <td>${grade.exam.assessment.subject.name}</td>
+                        <td>${grade.score}</td>
+                    </tr>
+                </c:forEach>
+            </table>
+        </div>
     </body>
 </html>
+
