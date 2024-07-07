@@ -71,6 +71,24 @@ public class AssessmentDBContext extends DBContext<Assessment>{
         }
         return exams;
      }
+     
+       public float getWeightByAssessmentId(int aid) {
+        float weight = 0;
+        try {
+            String sql = "SELECT weight FROM assessments WHERE aid = ?";
+            PreparedStatement stm = connection.prepareStatement(sql);
+            stm.setInt(1, aid);
+            ResultSet rs = stm.executeQuery();
+            if (rs.next()) {
+                weight = rs.getFloat("weight");
+            }
+            rs.close();
+            stm.close();
+        } catch (SQLException ex) {
+            Logger.getLogger(AssessmentDBContext.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return weight;
+    }
 
     @Override
     public ArrayList<Assessment> all() {

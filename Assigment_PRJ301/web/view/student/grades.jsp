@@ -14,29 +14,36 @@
         <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/student_style.css">
     </head>
     <body>
-        <div class="container">
-            <h1>Grades</h1>
-            <table>
+        <h1>Grades</h1> 
+        <div class="container md-5">
+        <table border="1">
+            <tr>
+                <th>Exam ID</th>
+                <th>Exam Date</th>
+                <th>Duration</th>
+                <th>Assessment</th>
+                <th>Subject</th>
+                <th>Score</th>
+            </tr>
+            <c:forEach items="${grades}" var="grade">
                 <tr>
-                    <th>Exam ID</th>
-                    <th>Exam Date</th>
-                    <th>Duration</th>
-                    <th>Assessment</th>
-                    <th>Subject</th>
-                    <th>Score</th>
+                    <td>${grade.exam.id}</td>
+                    <td>${grade.exam.date}</td>
+                    <td>${grade.exam.duration} minutes</td>
+                    <td>${grade.exam.assessment.name}</td>
+                    <td>${grade.exam.assessment.subject.name}</td>
+                    <td>${grade.score}</td>
                 </tr>
-                <c:forEach items="${grades}" var="grade">
-                    <tr>
-                        <td>${grade.exam.id}</td>
-                        <td>${grade.exam.date}</td>
-                        <td>${grade.exam.duration} minutes</td>
-                        <td>${grade.exam.assessment.name}</td>
-                        <td>${grade.exam.assessment.subject.name}</td>
-                        <td>${grade.score}</td>
-                    </tr>
-                </c:forEach>
-            </table>
+            </c:forEach>
+        </table>
+        </div>
+        <div class="final-result" >
+            <h2>Final Score: ${finalScore}</h2>
+            <div style="display: flex">
+                <h2>Status: </h2>
+                 <h2 style="color: ${status == "Passed" ? "green":"red"}" >${status}</h2>
+            </div>
+            
         </div>
     </body>
 </html>
-

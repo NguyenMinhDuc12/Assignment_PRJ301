@@ -165,6 +165,30 @@ public class GradeDBContext extends DBContext<Grade> {
         return grades;
     }
 
+    public float calculateFinalScore(int studentId, int courseId) {
+        float finalScore = 0.0f;
+        String sql = "SELECT g.score, a.weight "
+                + "FROM grades g "
+                + "INNER JOIN exams e ON g.eid = e.eid "
+                + "INNER JOIN assesments a ON e.aid = a.aid "
+                + "INNER JOIN subjects s ON a.subid = s.subid "
+                + "WHERE g.sid = ? AND s.subid = ?";
+        try {
+            PreparedStatement stm = connection.prepareStatement(sql);
+            stm.setInt(1, studentId);
+            stm.setInt(2, courseId);
+            ResultSet rs = stm.executeQuery();
+            while (rs.next()) {
+                float score = rs.getFloat("score");
+                float weight = rs.getFloat("weight");
+                finalScore += score * weight;
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(GradeDBContext.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return finalScore;
+    }
+
     @Override
     public ArrayList<Grade> all() {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
