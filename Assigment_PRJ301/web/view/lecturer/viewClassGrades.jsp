@@ -21,6 +21,7 @@
             <tr>
                 <th>Student ID</th>
                 <th>Student Name</th>
+                <th>Year</th>
                 <th>Semester</th>
                 <th>Subject Name</th>
                 <th>Score</th>
@@ -30,6 +31,7 @@
                 <tr>
                     <td>${grade.studentId}</td>
                     <td>${grade.studentName}</td>
+                    <td>${grade.year}</td>
                     <td>${grade.semester}</td>
                     <td>${grade.subjectName}</td>
                     <td>${grade.score}</td>

@@ -10,15 +10,17 @@
 <html>
     <head>
         <title>All Extended Grades</title>
+        <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/allExtendedGrades.css">
     </head>
     <body>
         <h1>All Extended Grades</h1>
         <c:if test="${empty extendedGrades}">
             <p>No grades found for the student.</p>
         </c:if>
-        <table border="1">
+        <table>
             <tr>
                 <th>ID</th>
+                <th>Year</th>
                 <th>Semester</th>
                 <th>Subject Name</th>
                 <th>Score</th>
@@ -27,6 +29,7 @@
             <c:forEach var="grade" items="${extendedGrades}" varStatus="status">
                 <tr>
                     <td>${status.index + 1}</td>
+                    <td>${grade.year}</td>
                     <td>${grade.semester}</td>
                     <td>${grade.subjectName}</td>
                     <td>${grade.score}</td>
@@ -36,4 +39,3 @@
         </table>
     </body>
 </html>
-
