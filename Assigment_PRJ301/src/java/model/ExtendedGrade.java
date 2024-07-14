@@ -18,6 +18,15 @@ public class ExtendedGrade {
     private String subjectName;
     private float score;
     private String status;
+     private int year;
+
+    public int getYear() {
+        return year;
+    }
+
+    public void setYear(int year) {
+        this.year = year;
+    }
 
     public int getStudentId() {
         return studentId;
