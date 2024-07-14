@@ -103,6 +103,29 @@ public class CourseDBContext extends DBContext<Course> {
         }
         return courses;
     }
+    
+    public ArrayList<Course> getCoursesByLecturer(int lecturerId) {
+        ArrayList<Course> courses = new ArrayList<>();
+        try {
+            String sql = "SELECT c.cid, c.cname "
+                       + "FROM courses c "
+                       + "INNER JOIN lecturers l ON c.lid = l.lid "
+                       + "WHERE l.lid = ?";
+            PreparedStatement stm = connection.prepareStatement(sql);
+            stm.setInt(1, lecturerId);
+            ResultSet rs = stm.executeQuery();
+            while (rs.next()) {
+                Course course = new Course();
+                course.setId(rs.getInt("cid"));
+                course.setName(rs.getString("cname"));
+                courses.add(course);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(CourseDBContext.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return courses;
+    }
+
 
     @Override
     public ArrayList<Course> all() {

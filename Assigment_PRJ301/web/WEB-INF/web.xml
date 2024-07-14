@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <web-app version="6.0" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd">
     <servlet>
         <servlet-name>LecturerViewExamController</servlet-name>
@@ -20,6 +19,22 @@
         <servlet-name>StudentCourseController</servlet-name>
         <servlet-class>controller.student.StudentCourseController</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>LecturerViewAllExtendedGradesController</servlet-name>
+        <servlet-class>controller.lecturer.LecturerViewAllExtendedGradesController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>StudentAllGradesController</servlet-name>
+        <servlet-class>controller.student.StudentAllGradesController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>SelectClassController</servlet-name>
+        <servlet-class>controller.lecturer.SelectClassController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>ViewClassGradesController</servlet-name>
+        <servlet-class>controller.lecturer.ViewClassGradesController</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>LecturerViewExamController</servlet-name>
         <url-pattern>/exam/lecturer</url-pattern>
@@ -40,4 +55,23 @@
         <servlet-name>StudentCourseController</servlet-name>
         <url-pattern>/student/courses</url-pattern>
     </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>LecturerViewAllExtendedGradesController</servlet-name>
+        <url-pattern>/lecturer/allExtendedGrades</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>StudentAllGradesController</servlet-name>
+        <url-pattern>/student/allGrades</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>SelectClassController</servlet-name>
+        <url-pattern>/lecturer/selectClass</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ViewClassGradesController</servlet-name>
+        <url-pattern>/lecturer/viewClassGrades</url-pattern>
+    </servlet-mapping>
+    <welcome-file-list>
+        <welcome-file>view/home/home.jsp</welcome-file>
+    </welcome-file-list>
 </web-app>

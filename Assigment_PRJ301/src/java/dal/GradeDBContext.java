@@ -188,7 +188,7 @@ public class GradeDBContext extends DBContext<Grade> {
         }
         return finalScore;
     }
-
+    
     @Override
     public ArrayList<Grade> all() {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
