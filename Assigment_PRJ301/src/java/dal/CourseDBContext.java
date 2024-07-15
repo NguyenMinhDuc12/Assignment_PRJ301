@@ -11,6 +11,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import model.Lecturer;
 import model.Semester;
+import model.Student;
 import model.Subject;
 
 /**
@@ -124,6 +125,35 @@ public class CourseDBContext extends DBContext<Course> {
             Logger.getLogger(CourseDBContext.class.getName()).log(Level.SEVERE, null, ex);
         }
         return courses;
+    }
+    
+      public ArrayList<Student> getStudentsByCourseId(int courseId) {
+        ArrayList<Student> students = new ArrayList<>();
+        PreparedStatement stm = null;
+        try {
+            String sql = "SELECT s.sid, s.sname FROM students s "
+                       + "INNER JOIN students_courses sc ON s.sid = sc.sid "
+                       + "WHERE sc.cid = ?";
+            stm = connection.prepareStatement(sql);
+            stm.setInt(1, courseId);
+            ResultSet rs = stm.executeQuery();
+            while (rs.next()) {
+                Student student = new Student();
+                student.setId(rs.getInt("sid"));
+                student.setName(rs.getString("sname"));
+                students.add(student);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(CourseDBContext.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            try {
+                if (stm != null) stm.close();
+                if (connection != null) connection.close();
+            } catch (SQLException ex) {
+                Logger.getLogger(CourseDBContext.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+        return students;
     }
 
 

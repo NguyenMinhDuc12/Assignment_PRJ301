@@ -13,7 +13,7 @@
         <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/allExtendedGrades.css">
     </head>
     <body>
-        <h1>All Extended Grades</h1>
+        <h1>Academic Transcript</h1>
         <c:if test="${empty extendedGrades}">
             <p>No grades found for the student.</p>
         </c:if>

@@ -121,6 +121,27 @@ public class StudentDBContext extends DBContext<Student> {
         }
         return grades;
     }
+    
+     public ArrayList<Student> getStudentsByCourseId(int courseId) {
+        ArrayList<Student> students = new ArrayList<>();
+        try {
+            String sql = "SELECT s.sid, s.sname FROM students s "
+                       + "INNER JOIN students_courses sc ON s.sid = sc.sid "
+                       + "WHERE sc.cid = ?";
+            PreparedStatement stm = connection.prepareStatement(sql);
+            stm.setInt(1, courseId);
+            ResultSet rs = stm.executeQuery();
+            while (rs.next()) {
+                Student student = new Student();
+                student.setId(rs.getInt("sid"));
+                student.setName(rs.getString("sname"));
+                students.add(student);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(StudentDBContext.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return students;
+    }
 
     @Override
     public ArrayList<Student> all() {

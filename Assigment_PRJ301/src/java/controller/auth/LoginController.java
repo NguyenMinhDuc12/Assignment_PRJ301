@@ -55,7 +55,7 @@ public class LoginController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        String username = request.getParameter("username");
+         String username = request.getParameter("username");
         String password = request.getParameter("password");
 
         UserDBContext db = new UserDBContext();
@@ -63,14 +63,15 @@ public class LoginController extends HttpServlet {
         if (user != null) {
             request.getSession().setAttribute("user", user);
             if (user.getLecturer() != null) {
-                response.getWriter().println("login successful: " + user.getDisplayname());
+                // Chuyển hướng đến trang giảng viên sau khi đăng nhập thành công
+                response.sendRedirect("lecturer/home");
             } else if (user.getStudent() != null) {
-                response.sendRedirect("student/courses");
+                // Chuyển hướng đến trang sinh viên sau khi đăng nhập thành công
+                response.sendRedirect("student/home");
             }
         } else {
             response.getWriter().println("login failed!");
         }
-
     }
 
     /**

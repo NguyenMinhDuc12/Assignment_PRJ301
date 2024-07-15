@@ -14,35 +14,26 @@
         <style>
             .container {
                 display: flex;
-                justify-content: space-between;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
             }
-            .student, .lecturer {
-                width: 45%;
+            .login {
+                width: 30%;
             }
-            h2 {
+            h1 {
                 text-align: center;
+                margin-bottom: 30px;
             }
         </style>
     </head>
     <body>
-        <div class="container mt-5">
-            <h1 class="text-center w-100">FAP FPT UNIVERSITY</h1>
-            <div class="lecturer">
-                <h2>Lecturer Section</h2>
+        <div class="container">
+            <div class="login">
+                <h1>FPT University Academic Portal</h1>
                 <nav>
                     <ul class="list-unstyled">
-                        <li><a class="btn btn-secondary btn-block mb-2" href="${pageContext.request.contextPath}/login">Login</a></li>
-                        <li><a class="btn btn-secondary btn-block mb-2" href="${pageContext.request.contextPath}/exam/lecturer">Lecturer View Exams</a></li>
-                        <li><a class="btn btn-secondary btn-block mb-2" href="${pageContext.request.contextPath}/lecturer/selectClass">Select Class</a></li>
-                    </ul>
-                </nav>
-            </div>
-            <div class="student">
-                <h2>Student Section</h2>
-                <nav>
-                    <ul class="list-unstyled">
-                        <li><a class="btn btn-primary btn-block mb-2" href="${pageContext.request.contextPath}/student/courses">Student Courses</a></li>
-                        <li><a class="btn btn-primary btn-block mb-2" href="${pageContext.request.contextPath}/student/allGrades">All Student Grades</a></li>
+                        <li><a class="btn btn-primary btn-block mb-2" href="${pageContext.request.contextPath}/login">Login</a></li>
                     </ul>
                 </nav>
             </div>
