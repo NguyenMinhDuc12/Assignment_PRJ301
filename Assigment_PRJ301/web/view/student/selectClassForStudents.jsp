@@ -15,7 +15,7 @@
     <body>
         <div class="container">
             <h1 class="text-center my-4">Select Class</h1>
-            <form action="${pageContext.request.contextPath}/student/viewClassStudent" method="get">
+            <form action="${pageContext.request.contextPath}/student/viewClassStudents" method="get">
                 <div class="form-group">
                     <label for="classId">Choose a class:</label>
                     <select name="cid" id="classId" class="form-control">

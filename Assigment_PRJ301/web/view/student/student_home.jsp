@@ -13,11 +13,11 @@
     </head>
     <body>
         <div class="container">
-            <h1 class="text-center my-4">Student Section</h1>
+            <h1 class="text-center my-4">Reports(Báo cáo)</h1>
             <div class="d-flex flex-column align-items-center">
-                <a class="btn btn-primary btn-block mb-2" href="${pageContext.request.contextPath}/student/courses">Student Courses</a>
-                <a class="btn btn-primary btn-block mb-2" href="${pageContext.request.contextPath}/student/allGrades">All Student Grades</a>
-                <a class="btn btn-primary btn-block mb-2" href="${pageContext.request.contextPath}/student/viewClassStudent">View Class Students</a>
+                <a class="btn btn-primary btn-block mb-2" href="${pageContext.request.contextPath}/student/courses">Mark Report</a>
+                <a class="btn btn-primary btn-block mb-2" href="${pageContext.request.contextPath}/student/allGrades">Academic Transcript</a>
+            
             </div>
         </div>
     </body>

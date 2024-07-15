@@ -72,10 +72,10 @@ public class CourseDBContext extends DBContext<Course> {
         PreparedStatement stm = null;
         try {
             String sql = "SELECT c.cid, c.cname, s.subid, s.subname "
-                       + "FROM courses c "
-                       + "INNER JOIN subjects s ON c.subid = s.subid "
-                       + "INNER JOIN students_courses sc ON c.cid = sc.cid "
-                       + "WHERE sc.sid = ?";
+                    + "FROM courses c "
+                    + "INNER JOIN subjects s ON c.subid = s.subid "
+                    + "INNER JOIN students_courses sc ON c.cid = sc.cid "
+                    + "WHERE sc.sid = ?";
             stm = connection.prepareStatement(sql);
             stm.setInt(1, studentId);
             ResultSet rs = stm.executeQuery();
@@ -83,35 +83,39 @@ public class CourseDBContext extends DBContext<Course> {
                 Course course = new Course();
                 course.setId(rs.getInt("cid"));
                 course.setName(rs.getString("cname"));
-                
+
                 Subject subject = new Subject();
                 subject.setId(rs.getInt("subid"));
                 subject.setName(rs.getString("subname"));
-                
+
                 course.setSubject(subject);
-                
+
                 courses.add(course);
             }
         } catch (SQLException ex) {
             ex.printStackTrace();
         } finally {
             try {
-                if (stm != null) stm.close();
-                if (connection != null) connection.close();
+                if (stm != null) {
+                    stm.close();
+                }
+                if (connection != null) {
+                    connection.close();
+                }
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }
         }
         return courses;
     }
-    
+
     public ArrayList<Course> getCoursesByLecturer(int lecturerId) {
         ArrayList<Course> courses = new ArrayList<>();
         try {
             String sql = "SELECT c.cid, c.cname "
-                       + "FROM courses c "
-                       + "INNER JOIN lecturers l ON c.lid = l.lid "
-                       + "WHERE l.lid = ?";
+                    + "FROM courses c  "
+                    + "INNER JOIN lecturers l ON c.lid = l.lid "
+                    + "WHERE l.lid = ?";
             PreparedStatement stm = connection.prepareStatement(sql);
             stm.setInt(1, lecturerId);
             ResultSet rs = stm.executeQuery();
@@ -126,14 +130,14 @@ public class CourseDBContext extends DBContext<Course> {
         }
         return courses;
     }
-    
-      public ArrayList<Student> getStudentsByCourseId(int courseId) {
+
+    public ArrayList<Student> getStudentsByCourseId(int courseId) {
         ArrayList<Student> students = new ArrayList<>();
         PreparedStatement stm = null;
         try {
             String sql = "SELECT s.sid, s.sname FROM students s "
-                       + "INNER JOIN students_courses sc ON s.sid = sc.sid "
-                       + "WHERE sc.cid = ?";
+                    + "INNER JOIN students_courses sc ON s.sid = sc.sid "
+                    + "WHERE sc.cid = ?";
             stm = connection.prepareStatement(sql);
             stm.setInt(1, courseId);
             ResultSet rs = stm.executeQuery();
@@ -147,15 +151,18 @@ public class CourseDBContext extends DBContext<Course> {
             Logger.getLogger(CourseDBContext.class.getName()).log(Level.SEVERE, null, ex);
         } finally {
             try {
-                if (stm != null) stm.close();
-                if (connection != null) connection.close();
+                if (stm != null) {
+                    stm.close();
+                }
+                if (connection != null) {
+                    connection.close();
+                }
             } catch (SQLException ex) {
                 Logger.getLogger(CourseDBContext.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
         return students;
     }
-
 
     @Override
     public ArrayList<Course> all() {

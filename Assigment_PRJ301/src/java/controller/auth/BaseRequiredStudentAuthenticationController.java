@@ -28,5 +28,5 @@ public abstract class BaseRequiredStudentAuthenticationController extends HttpSe
     }
 
     protected abstract void doGet(HttpServletRequest request, HttpServletResponse response, User user) throws ServletException, IOException;
-
 }
+ 
