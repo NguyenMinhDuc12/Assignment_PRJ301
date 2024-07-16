@@ -34,4 +34,9 @@ public class StudentCourseController extends BaseRequiredStudentAuthenticationCo
         request.getRequestDispatcher("../view/student/courses.jsp").forward(request, response);
     }
 
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response, User user) throws ServletException, IOException {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
 }

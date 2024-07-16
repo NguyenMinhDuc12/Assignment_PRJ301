@@ -9,6 +9,7 @@ import model.Course;
 import java.sql.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import model.Assessment;
 import model.Lecturer;
 import model.Semester;
 import model.Student;
@@ -166,12 +167,54 @@ public class CourseDBContext extends DBContext<Course> {
 
     @Override
     public ArrayList<Course> all() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        ArrayList<Course> courses = new ArrayList<>();
+        try {
+            String sql = "SELECT cid, cname, lid, subid, semid FROM courses";
+            PreparedStatement stm = connection.prepareStatement(sql);
+            ResultSet rs = stm.executeQuery();
+            while (rs.next()) {
+                Course course = new Course();
+                course.setId(rs.getInt("cid"));
+                course.setName(rs.getString("cname"));
+                System.out.println("Course ID: " + rs.getInt("cid") + ", Name: " + rs.getString("cname"));
+
+                courses.add(course);
+            }
+            rs.close();
+            stm.close();
+        } catch (SQLException ex) {
+            Logger.getLogger(CourseDBContext.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return courses;
     }
 
     @Override
     public Course get(int id) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        Course course = null;
+        try {
+            String sql = "SELECT c.cid, c.cname, c.lid, c.subid, c.semid, "
+                    + "s.subid AS sub_id, s.subname "
+                    + "FROM courses c "
+                    + "LEFT JOIN subjects s ON c.subid = s.subid "
+                    + "WHERE c.cid = ?";
+            PreparedStatement stm = connection.prepareStatement(sql);
+            stm.setInt(1, id);
+            ResultSet rs = stm.executeQuery();
+            if (rs.next()) {
+                course = new Course();
+                course.setId(rs.getInt("cid"));
+                course.setName(rs.getString("cname"));
+
+                Subject subject = new Subject();
+                subject.setId(rs.getInt("sub_id"));
+                subject.setName(rs.getString("subname"));
+
+                course.setSubject(subject);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(CourseDBContext.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return course;
     }
 
     @Override

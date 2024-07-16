@@ -16,12 +16,12 @@ import model.Subject;
  *
  * @author laptop lenovo
  */
-public class AssessmentDBContext extends DBContext<Assessment>{
-    
-     public ArrayList<Exam> getRelatedExams(int cid) {
+public class AssessmentDBContext extends DBContext<Assessment> {
+
+    public ArrayList<Exam> getRelatedExams(int cid) {
         PreparedStatement stm = null;
         ArrayList<Exam> exams = new ArrayList<>();
-        
+
         try {
             String sql = "SELECT a.aid,a.aname,a.weight,sub.subid,sub.subname\n"
                     + "	,e.eid,e.[from],e.duration\n"
@@ -30,38 +30,35 @@ public class AssessmentDBContext extends DBContext<Assessment>{
                     + "		INNER JOIN subjects sub ON sub.subid = a.subid\n"
                     + "		INNER JOIN courses c ON c.subid = sub.subid\n"
                     + "WHERE c.cid = ?";
-            
+
             stm = connection.prepareStatement(sql);
             stm.setInt(1, cid);
             ResultSet rs = stm.executeQuery();
-            
-            while(rs.next())
-            {
+
+            while (rs.next()) {
                 Assessment a = new Assessment();
                 a.setId(rs.getInt("aid"));
                 a.setName(rs.getString("aname"));
                 a.setWeight(rs.getFloat("weight"));
-                
-                Subject sub= new Subject();
+
+                Subject sub = new Subject();
                 sub.setId(rs.getInt("subid"));
                 sub.setName(rs.getString("subname"));
                 a.setSubject(sub);
-                
+
                 Exam exam = new Exam();
                 exam.setId(rs.getInt("eid"));
                 exam.setDate(rs.getTimestamp("from"));
                 exam.setDuration(rs.getInt("duration"));
                 exam.setAssessment(a);
-                
+
                 exams.add(exam);
-                
+
             }
-            
+
         } catch (SQLException ex) {
             Logger.getLogger(AssessmentDBContext.class.getName()).log(Level.SEVERE, null, ex);
-        }
-        finally
-        {
+        } finally {
             try {
                 stm.close();
                 connection.close();
@@ -70,9 +67,9 @@ public class AssessmentDBContext extends DBContext<Assessment>{
             }
         }
         return exams;
-     }
-     
-       public float getWeightByAssessmentId(int aid) {
+    }
+
+    public float getWeightByAssessmentId(int aid) {
         float weight = 0;
         try {
             String sql = "SELECT weight FROM assessments WHERE aid = ?";
@@ -88,6 +85,41 @@ public class AssessmentDBContext extends DBContext<Assessment>{
             Logger.getLogger(AssessmentDBContext.class.getName()).log(Level.SEVERE, null, ex);
         }
         return weight;
+    }
+
+    public ArrayList<Assessment> getAssessmentsByCourseId(int courseId) {
+        ArrayList<Assessment> assessments = new ArrayList<>();
+        PreparedStatement stm = null;
+        try {
+            String sql = "SELECT a.aid, a.aname, a.weight "
+                    + "FROM courses c "
+                    + "JOIN assesments a ON c.subid = a.subid "
+                    + "WHERE c.cid = ?";
+            stm = connection.prepareStatement(sql);
+            stm.setInt(1, courseId);
+            ResultSet rs = stm.executeQuery();
+            while (rs.next()) {
+                Assessment assessment = new Assessment();
+                assessment.setId(rs.getInt("aid"));
+                assessment.setName(rs.getString("aname"));
+                assessment.setWeight(rs.getFloat("weight"));
+                assessments.add(assessment);
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(AssessmentDBContext.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            try {
+                if (stm != null) {
+                    stm.close();
+                }
+                if (connection != null) {
+                    connection.close();
+                }
+            } catch (SQLException ex) {
+                Logger.getLogger(AssessmentDBContext.class.getName()).log(Level.SEVERE, null, ex);
+            }
+        }
+        return assessments;
     }
 
     @Override
@@ -114,5 +146,5 @@ public class AssessmentDBContext extends DBContext<Assessment>{
     public void delete(Assessment model) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
-    
+
 }

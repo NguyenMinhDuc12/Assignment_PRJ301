@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app version="6.0" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd">
+    <filter>
+        <filter-name>AuthFilter</filter-name>
+        <filter-class>controller.auth.AuthenticationFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
     <servlet>
         <servlet-name>LecturerViewExamController</servlet-name>
         <servlet-class>controller.exam.LecturerViewExamController</servlet-class>
@@ -68,6 +76,14 @@
         <servlet-name>ViewClassStudentsControllerStudent</servlet-name>
         <servlet-class>controller.student.ViewClassStudentsControllerStudent</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>CourseListController</servlet-name>
+        <servlet-class>controller.course.CourseListController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>CourseDetailController</servlet-name>
+        <servlet-class>controller.course.CourseDetailController</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>LecturerViewExamController</servlet-name>
         <url-pattern>/exam/lecturer</url-pattern>
@@ -135,6 +151,14 @@
     <servlet-mapping>
         <servlet-name>ViewClassStudentsControllerStudent</servlet-name>
         <url-pattern>/student/viewClassStudentsAction</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>CourseListController</servlet-name>
+        <url-pattern>/course/list</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>CourseDetailController</servlet-name>
+        <url-pattern>/course/detail</url-pattern>
     </servlet-mapping>
     <welcome-file-list>
         <welcome-file>view/home/home.jsp</welcome-file>

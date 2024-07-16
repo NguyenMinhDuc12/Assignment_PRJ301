@@ -12,14 +12,25 @@
         <!-- Thêm liên kết đến Bootstrap CSS -->
         <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
         <style>
+            body {
+                background: url('${pageContext.request.contextPath}/image/anhbia.jpg') no-repeat center center fixed;
+                background-size: cover;
+            }
             .container {
                 display: flex;
                 justify-content: center;
                 align-items: center;
                 height: 100vh;
+                background: rgba(255, 255, 255, 0.8);
+                border-radius: 10px;
+                padding: 20px;
+                width: 100%;
+                max-width: 1200px;
+                margin: auto;
             }
             .login {
-                width: 30%;
+                width: 100%;
+                max-width: 400px;
             }
             h1 {
                 text-align: center;
