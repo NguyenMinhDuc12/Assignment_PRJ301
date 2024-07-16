@@ -12,6 +12,9 @@
         <title>Login</title>
         <style>
             body {
+                background: url('${pageContext.request.contextPath}/image/FPT.png') no-repeat center center fixed;
+                background-size: contain;
+                background-color: white;
                 font-family: Arial, sans-serif;
                 background-color: #f2f2f2;
                 display: flex;

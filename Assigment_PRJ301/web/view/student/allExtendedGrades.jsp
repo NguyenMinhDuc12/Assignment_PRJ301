@@ -11,6 +11,14 @@
     <head>
         <title>All Extended Grades</title>
         <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/allExtendedGrades.css">
+        <style>
+            .passed {
+                color: green;
+            }
+            .failed {
+                color: red;
+            }
+        </style>
     </head>
     <body>
         <h1>Academic Transcript</h1>
@@ -33,7 +41,7 @@
                     <td>${grade.semester}</td>
                     <td>${grade.subjectName}</td>
                     <td>${grade.score}</td>
-                    <td>${grade.status}</td>
+                    <td class="${grade.status == 'Passed' ? 'passed' : 'failed'}">${grade.status}</td>
                 </tr>
             </c:forEach>
         </table>

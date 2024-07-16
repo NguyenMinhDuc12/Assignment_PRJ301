@@ -13,7 +13,7 @@ import model.User;
 
 import java.io.IOException;
 
-@WebFilter("/*") // Áp dụng cho tất cả các URL
+@WebFilter("/*")
 public class AuthenticationFilter implements Filter {
 
     @Override
@@ -29,8 +29,10 @@ public class AuthenticationFilter implements Filter {
         // Các URL không yêu cầu xác thực
         String[] openURLs = {
             "/view/home/home.jsp",
+            "/image/FPT.png",
             "/image/anhbia.jpg",
             "/login",
+            
             
         };
 

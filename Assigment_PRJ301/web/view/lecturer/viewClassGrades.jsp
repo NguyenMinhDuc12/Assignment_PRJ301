@@ -11,9 +11,17 @@
     <head>
         <title>Class Grades</title>
         <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/classGrades.css">
+        <style>
+            .passed {
+                color: green;
+            }
+            .failed {
+                color: red;
+            }
+        </style>
     </head>
     <body>
-        <h1>Class Grades</h1>
+        <h1>Total Grades For The Class</h1>
         <c:if test="${empty grades}">
             <p>No grades found for the selected class.</p>
         </c:if>
@@ -35,7 +43,7 @@
                     <td>${grade.semester}</td>
                     <td>${grade.subjectName}</td>
                     <td>${grade.score}</td>
-                    <td>${grade.status}</td>
+                    <td class="${grade.status == 'Passed' ? 'passed' : 'failed'}">${grade.status}</td>
                 </tr>
             </c:forEach>
         </table>
