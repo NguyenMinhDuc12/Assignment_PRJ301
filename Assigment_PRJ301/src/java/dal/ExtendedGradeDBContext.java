@@ -56,14 +56,19 @@ public class ExtendedGradeDBContext extends DBContext<ExtendedGrade> {
     public ArrayList<ExtendedGrade> getGradesByLecturerAndCourse(int lecturerId, int courseId) {
         ArrayList<ExtendedGrade> grades = new ArrayList<>();
         try {
-            String sql = "SELECT g.sid, s.sname, sem.year, sem.season AS semester, sub.subname AS subject_name, g.score, "
-                    + "CASE WHEN g.score >= 5 THEN 'Passed' ELSE 'Failed' END AS status "
-                    + "FROM grades g "
-                    + "INNER JOIN students s ON g.sid = s.sid "
-                    + "INNER JOIN courses c ON c.cid = g.eid "
+            String sql = "SELECT s.sid, s.sname, sem.year, sem.season AS semester, sub.subname AS subject_name, "
+                    + "SUM(g.score * a.weight) AS final_score, "
+                    + "CASE WHEN SUM(g.score * a.weight) >= 5 THEN 'Passed' ELSE 'Failed' END AS status "
+                    + "FROM students s "
+                    + "INNER JOIN students_courses sc ON s.sid = sc.sid "
+                    + "INNER JOIN courses c ON sc.cid = c.cid "
                     + "INNER JOIN subjects sub ON sub.subid = c.subid "
                     + "INNER JOIN semester sem ON c.semid = sem.semid "
-                    + "WHERE c.cid = ? AND c.lid = ?";
+                    + "INNER JOIN assesments a ON sub.subid = a.subid "
+                    + "INNER JOIN grades g ON g.sid = s.sid AND g.eid = a.aid "
+                    + "WHERE c.cid = ? AND c.lid = ? "
+                    + "GROUP BY s.sid, s.sname, sem.year, sem.season, sub.subname";
+
             PreparedStatement stm = connection.prepareStatement(sql);
             stm.setInt(1, courseId);
             stm.setInt(2, lecturerId);
@@ -75,7 +80,7 @@ public class ExtendedGradeDBContext extends DBContext<ExtendedGrade> {
                 grade.setYear(rs.getInt("year"));
                 grade.setSemester(rs.getString("semester"));
                 grade.setSubjectName(rs.getString("subject_name"));
-                grade.setScore(rs.getFloat("score"));
+                grade.setScore(rs.getFloat("final_score"));
                 grade.setStatus(rs.getString("status"));
                 grades.add(grade);
             }

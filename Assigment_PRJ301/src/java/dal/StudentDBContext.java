@@ -94,14 +94,18 @@ public class StudentDBContext extends DBContext<Student> {
     public ArrayList<ExtendedGrade> getAllGradesByStudent(int studentId) {
         ArrayList<ExtendedGrade> grades = new ArrayList<>();
         try {
-            String sql = "SELECT g.sid, s.sname, sem.year, sem.season AS semester, sub.subname AS subject_name, g.score, "
-                    + "CASE WHEN g.score >= 5 THEN 'Passed' ELSE 'Failed' END AS status "
-                    + "FROM grades g "
-                    + "INNER JOIN students s ON g.sid = s.sid "
-                    + "INNER JOIN courses c ON c.cid = g.eid "
+            String sql = "SELECT s.sid, s.sname, sem.year, sem.season AS semester, sub.subname AS subject_name, "
+                    + "SUM(g.score * a.weight) AS final_score, "
+                    + "CASE WHEN SUM(g.score * a.weight) >= 5 THEN 'Passed' ELSE 'Failed' END AS status "
+                    + "FROM students s "
+                    + "INNER JOIN students_courses sc ON s.sid = sc.sid "
+                    + "INNER JOIN courses c ON sc.cid = c.cid "
                     + "INNER JOIN subjects sub ON sub.subid = c.subid "
+                    + "INNER JOIN assesments a ON sub.subid = a.subid "
+                    + "INNER JOIN grades g ON g.sid = s.sid AND g.eid = a.aid "
                     + "INNER JOIN semester sem ON c.semid = sem.semid "
-                    + "WHERE s.sid = ?";
+                    + "WHERE s.sid = ? "
+                    + "GROUP BY s.sid, s.sname, sem.year, sem.season, sub.subname";
             PreparedStatement stm = connection.prepareStatement(sql);
             stm.setInt(1, studentId);
             ResultSet rs = stm.executeQuery();
@@ -112,7 +116,7 @@ public class StudentDBContext extends DBContext<Student> {
                 grade.setYear(rs.getInt("year"));
                 grade.setSemester(rs.getString("semester"));
                 grade.setSubjectName(rs.getString("subject_name"));
-                grade.setScore(rs.getFloat("score"));
+                grade.setScore(rs.getFloat("final_score"));
                 grade.setStatus(rs.getString("status"));
                 grades.add(grade);
             }
@@ -121,13 +125,13 @@ public class StudentDBContext extends DBContext<Student> {
         }
         return grades;
     }
-    
-     public ArrayList<Student> getStudentsByCourseId(int courseId) {
+
+    public ArrayList<Student> getStudentsByCourseId(int courseId) {
         ArrayList<Student> students = new ArrayList<>();
         try {
             String sql = "SELECT s.sid, s.sname FROM students s "
-                       + "INNER JOIN students_courses sc ON s.sid = sc.sid "
-                       + "WHERE sc.cid = ?";
+                    + "INNER JOIN students_courses sc ON s.sid = sc.sid "
+                    + "WHERE sc.cid = ?";
             PreparedStatement stm = connection.prepareStatement(sql);
             stm.setInt(1, courseId);
             ResultSet rs = stm.executeQuery();
